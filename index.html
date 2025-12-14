@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>مدينة أبها — عروس الجبل</title>
+
+  <!-- خط عربي مناسب -->
+  <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#fff;
+      --card:#f8f9fb;
+      --text:#111827;
+      --accent:#0ea5a4; /* teal */
+      --muted:#6b7280;
+      --accent2:#f97316; /* orange */
+      --pink:#f472b6;
+    }
+    [data-theme="dark"]{
+      --bg:#0b1220;
+      --card:#071127;
+      --text:#e6eef6;
+      --muted:#97a6b2;
+    }
+
+    html,body{height:100%;}
+    body{
+      margin:0;
+      font-family: 'Almarai', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:linear-gradient(180deg, var(--bg), #f2f7f9 60%);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      line-height:1.6;
+    }
+
+    header{
+      background: linear-gradient(90deg, rgba(14,165,164,0.95), rgba(249,115,22,0.9));
+      color:white;
+      padding:28px 20px;
+      display:flex;
+      gap:16px;
+      align-items:center;
+      justify-content:space-between;
+      flex-wrap:wrap;
+    }
+    .brand{
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .logo{
+      width:68px;height:68px;border-radius:12px;
+      background:linear-gradient(180deg,var(--pink),#f97316);
+      display:flex;align-items:center;justify-content:center;
+      font-weight:700;color:white;font-size:20px;
+      box-shadow:0 6px 18px rgba(0,0,0,0.18);
+    }
+    nav{display:flex;gap:12px;align-items:center;}
+    nav a{
+      color:rgba(255,255,255,0.95);
+      text-decoration:none;padding:8px 12px;border-radius:8px;font-weight:600;
+    }
+    nav a:hover{background:rgba(255,255,255,0.08);}
+
+    main{
+      max-width:1100px;margin:22px auto;padding:12px;
+    }
+
+    .hero{
+      display:grid;grid-template-columns:1fr 360px;gap:18px;align-items:stretch;
+    }
+    .card{
+      background:var(--card);border-radius:12px;padding:18px;box-shadow:0 6px 20px rgba(15,23,42,0.06);
+      overflow:hidden;
+    }
+
+    .title{font-size:22px;font-weight:800;margin:0 0 8px;}
+    .subtitle{color:var(--muted);margin:0 0 14px;font-size:14px}
+    .badges{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+    .badge{background:rgba(0,0,0,0.06);padding:6px 10px;border-radius:999px;font-weight:700;font-size:13px}
+
+    .gallery img{width:100%;height:auto;border-radius:10px;display:block;margin-bottom:8px}
+
+    .section + .section{margin-top:14px}
+    h2{margin:0 0 10px;font-size:18px}
+    p{margin:0 0 10px;color:var(--text)}
+
+    /* أكورديون */
+    .accordion-item{border-top:1px solid rgba(0,0,0,0.06);padding:10px 0}
+    .acc-head{display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+    .acc-head h3{margin:0;font-size:15px}
+    .acc-body{margin-top:10px;display:none;color:var(--muted);font-size:14px}
+
+    /* grid for info tiles */
+    .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:12px}
+    .tile{background:linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.4));padding:12px;border-radius:10px}
+
+    footer{max-width:1100px;margin:26px auto;padding:18px;color:var(--muted);font-size:13px;text-align:center}
+
+    /* responsive */
+    @media (max-width:880px){
+      .hero{grid-template-columns:1fr}
+      .brand .logo{width:56px;height:56px}
+    }/* small utilities */
+    .muted{color:var(--muted)}
+    .link{color:var(--accent);text-decoration:none}
+    .btn{background:var(--accent);color:white;padding:8px 12px;border-radius:8px;border:0;cursor:pointer}
+    .small{font-size:13px}
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="logo">أبها</div>
+    <div>
+      <div style="font-weight:800;font-size:18px">مدينة أبها</div>
+      <div style="font-size:13px;color:rgba(255,255,255,0.9)">عروس الجبل • سيدة الضباب • أبها البهية</div>
+    </div>
+  </div>
+
+  <nav>
+    <a href="#location">الموقع</a>
+    <a href="#climate">المناخ</a>
+    <a href="#biodiversity">التنوّع الحيوي</a>
+    <a href="#culture">الثقافة</a>
+    <a href="#soudah">السودة</a>
+    <a href="#shada">قصر شدا</a>
+    <button id="themeToggle" class="btn" title="تبديل الوضع">وضع داكن</button>
+  </nav>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="card">
+      <div class="title">أبها — عاصمة منطقة عسير</div>
+      <div class="subtitle">عاصمة منطقة عسير جنوب غرب المملكة العربية السعودية، تقع على سلسلة جبال الحجاز والسروات. تتميز بمناخ مُعتدل وارتفاع كبير عن سطح البحر.</div>
+
+      <div class="badges">
+        <span class="badge">مقر الإمارة</span>
+        <span class="badge">مركز سياحي</span>
+        <span class="badge">مناخ معتدل</span>
+      </div>
+
+      <section id="location" class="section">
+        <h2>📍 الموقع الجغرافي</h2>
+        <p>
+          تقع أبها على جبال الحجاز (سلسلة السروات). يجاورها من الشرق والشمال الشرقي محافظة <strong>خميس مشيط</strong>، ومن الشمال الغربي محافظة <strong>النماص</strong>، ومن الغرب والجنوب الغربي محافظتا <strong>محايل عسير</strong> و<strong>رجال ألمع</strong>.
+        </p>
+
+        <div class="tiles">
+          <div class="tile">
+            <strong>ألقاب المدينة</strong>
+            <div class="muted small">عروس الجبل · سيدة الضباب · أبها البهية</div>
+          </div>
+          <div class="tile">
+            <strong>أهمية</strong>
+            <div class="muted small">مقر إداري للمنطقة ومركز سياحي وإقليمي، ويوجد بها مطار إقليمي يربطها بالمناطق الأخرى.</div>
+          </div>
+          <div class="tile">
+            <strong>الارتفاع</strong>
+            <div class="muted small">مرتفعة عن سطح البحر مما يمنحها مناخًا معتدلاً صيفًا وباردًا شتاءً.</div>
+          </div>
+        </div>
+
+        <p class="small muted">مصادر: روابط مشاركة قدمت (Google Share) مرفقة في أسفل الصفحة.</p>
+      </section>
+
+      <section id="climate" class="section">
+        <h2>🌦️ المناخ</h2>
+        <p>
+          مناخ أبها بارد نسبيًا مقارنة ببقية مناطق المملكة. تستقبل الأمطار بكثرة خاصة في الربيع (يوميًا في بعض الفترات) وبشكل أسبوعي خلال الصيف في المناطق المرتفعة. تكون المرتفعات أكثر تلقيًا للأمطار من المنحدرات.
+        </p>
+
+        <div class="accordion-item">
+          <div class="acc-head" data-acc>
+            <h3>تفاصيل مناخية</h3>
+            <div class="muted">اضغط للفتح</div>
+          </div>
+          <div class="acc-body">
+            <p>مناخ معتدل صيفًا، شديد البرودة في بعض ليالي الشتاء. الغيوم والضباب كثيفان على قمم الجبال في كثير من الأحيان.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="biodiversity" class="section">
+        <h2>🦉 التنوّع الحيوي والمحميات</h2>
+        <p>
+          محمية التنوّع الحيوي في أبها تمتد على نحو 31 كم² شرق المدينة، تضم تلالًا جبلية مظللة بالغيوم طوال العام، وسهولًا وجيوبًا من الأودية والتكوينات الصخرية. تُسجل المحمية أنواعًا نادرة مثل طائر <strong>العقعق العسيري</strong> وبعض أنواع النسّاج، كما يُذكر وجود الوعل النوبي الذي كان له حضور ثقافي في الجزيرة العربية.
+        </p>
+
+        <div class="accordion-item">
+          <div class="acc-head" data-acc>
+            <h3>تهديدات وحماية</h3>
+            <div class="muted">اضغط للفتح</div>
+          </div>
+          <div class="acc-body">
+            <p>الصيد الجائر والتمدّد العمراني يهددان بعض الأنواع. تركز المحميات والبرامج البيئية على منع الصيد وإدارة المواطن الطبيعية للحفاظ على التنوع.</p>
+          </div>
+        </div>
+      </section><section id="culture" class="section">
+        <h2>🎨 الثقافة وفعاليات شارع الفن</h2>
+        <p>
+          تمتاز أبها بمشهد ثقافي نشط: شارع الفن الذي يتزين بأشجار الجاكرندا البنفسجية، واجراء فعاليات سنوية (منتصف يوليو غالبًا) تشمل حفلات، مسابقات، عروض حية، مسارح، ومناشط للأطفال مثل ورش الرسم والإنشاد وعروض السيارات الكلاسيكية وسجادة الزهور.
+        </p>
+      </section>
+
+      <section id="soudah" class="section">
+        <h2>⛰️ السودة</h2>
+        <p>
+          منطقة السودة السياحية قرب أبها تُعد من أعلى المناطق في المملكة وتضم منتزهات وقممًا ذات غطاء نباتي وشلالات وقرى مثل باحة ربيعة. ربطت بعض المشاريع (مثل التلفريك) مناطق السودة بقرى رجال ألمع.
+        </p>
+      </section>
+
+      <section id="shada" class="section">
+        <h2>🏛️ قصر شدا (القصر الأبيض)</h2>
+        <p>
+          قصر تراثي تاريخي بوسط أبها بُني في عهد الملك عبدالعزيز عام 1348هـ / 1929م. يتكوّن من أربعة أدوار وبُني من الحجارة مع طبقة جص خارجية، وقد حوّل إلى متحف للموروثات الشعبية بعد أن كان مقرًا لإمارة المنطقة.
+        </p>
+      </section>
+    </div>
+
+    <!-- بطاقة جانبية مع معرض وروابط -->
+    <aside class="card">
+      <div style="display:flex;gap:12px;align-items:center;margin-bottom:10px">
+        <div style="flex:1">
+          <div style="font-weight:800">معرض صور وأماكن</div>
+          <div class="muted small">صور توضيحية ومصادر للبحث</div>
+        </div>
+      </div>
+
+      <div class="gallery">
+        <!-- صور عامة من Unsplash كمظاهر — يمكنك تغيير الروابط لصورك -->
+        <img src="file:///c%3A/Users/HP/Desktop/Abhahtml/images/5877662543172537292.jpg" alt="ابها البهية">
+        <img src="file:///C:/Users/HP/Desktop/Abhahtml/images/5877662543172537293.jpg" alt="عسير ">
+      </div>
+
+      <div style="margin-top:8px">
+        <a class="link" href="https://share.google/ddnWuxW8e9OCSDuQD" target="_blank" rel="noopener">مصدر: محمية التنوّع الحيوي (مشاركة)</a><br>
+        <a class="link" href="https://share.google/bGUjGyygICE153uTO" target="_blank" rel="noopener">مصدر: معلومات عامة عن أبها (مشاركة)</a><br>
+        <a class="link" href="https://share.google/lXZbDerxG3LuFg2wy" target="_blank" rel="noopener">مصدر: شارع الفن (مشاركة)</a><br>
+        <a class="link" href="https://share.google/qB0elhNq59tbmyCAW" target="_blank" rel="noopener">مصدر: السودة (مشاركة)</a><br>
+        <a class="link" href="https://share.google/bcrlF0JCWQrEgxmce" target="_blank" rel="noopener">مصدر: قصر شدا (مشاركة)</a>
+      </div>
+
+      <div style="margin-top:14px">
+        <button id="openMap" class="btn" style="width:100%">عرض الخريطة</button>
+      </div>
+
+<iframe src="file:///c%3A/Users/HP/Desktop/Abhahtml/images/4.mp4" title="اكتشف ابها " width="100%" height="500" allowfullscreen></iframe> مقطع الفيديو 
+      </div>
+    </aside>
+  </div>
+
+  <footer>
+    <div>تم إعداد الصفحة تلقائيًا باستخدام المعلومات المرسلة. يمكنك التعديل على النصوص أو تبديل الصور حسب الحاجة.</div>
+    <div style="margin-top:8px" class="muted small">روابط المصادر التي أرسلتها مضمّنة في الصفحة.</div>
+  </footer>
+</main>
+
+<!-- نوافذ منبثقة بسيطة: خريطة -->
+<div id="mapModal" style="display:none;position:fixed;inset:0;background:rgba(2,6,23,0.6);align-items:center;justify-content:center;padding:18px;z-index:9999">
+  <div style="background:white;border-radius:12px;max-width:900px;width:100%;height:70vh;overflow:hidden;direction:ltr">
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-bottom:1px solid rgba(0,0,0,0.06)">
+      <div style="font-weight:800">خريطة — أبها</div>
+      <button id="closeMap" class="btn" style="background:#ef4444">إغلاق</button>
+    </div>
+    <iframe
+      src="https://www.google.com/maps?q=Abha,+Saudi+Arabia&output=embed"
+      style="width:100%;height:calc(100% - 56px);border:0"
+      allowfullscreen=""
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </div>
+</div><script>
+  // أكورديون بسيط
+  document.querySelectorAll('[data-acc]').forEach(head=>{
+    head.addEventListener('click',()=>{
+      const body = head.nextElementSibling;
+      if(!body) return;
+      const opened = body.style.display === 'block';
+      // close others in same card
+      head.closest('.card').querySelectorAll('.acc-body').forEach(b=>b.style.display='none');
+      if(!opened) body.style.display = 'block';
+      else body.style.display = 'none';
+    });
+  });
+
+  // خريطة مودال
+  const openMapBtn = document.getElementById('openMap');
+  const mapModal = document.getElementById('mapModal');
+  const closeMap = document.getElementById('closeMap');
+  openMapBtn?.addEventListener('click',()=> mapModal.style.display='flex');
+  closeMap?.addEventListener('click',()=> mapModal.style.display='none');
+  mapModal?.addEventListener('click',(e)=>{ if(e.target===mapModal) mapModal.style.display='none' });
+
+  // تبديل الوضع الداكن
+  const themeToggle = document.getElementById('themeToggle');
+  themeToggle.addEventListener('click',()=>{
+    const html = document.documentElement;
+    const dark = html.getAttribute('data-theme') === 'dark';
+    if(dark){
+      html.removeAttribute('data-theme');
+      themeToggle.textContent = 'وضع داكن';
+    } else {
+      html.setAttribute('data-theme','dark');
+      themeToggle.textContent = 'وضع فاتح';
+    }
+  });
+
+  // رابطات داخلية: smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{
+    a.addEventListener('click',(e)=>{
+      e.preventDefault();
+      const id = a.getAttribute('href').slice(1);
+      const el = document.getElementById(id);
+      if(el) el.scrollIntoView({behavior:'smooth',block:'center'});
+    });
+  });
+<iframe src="4.mp4"title = "مقطع الفيديو " width ="100%" height ="500" allowfullscreen></iframe>
